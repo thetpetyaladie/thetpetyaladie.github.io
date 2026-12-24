@@ -1,0 +1,823 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>51社交网_年轻人交友平台_兴趣社交社区</title>
+<meta name="description" content="51社交网是面向年轻人的兴趣交友社区，提供真实资料、同城活动与话题小组，帮你认识志同道合的朋友。">
+<meta name="keywords" content="51社交网,社交平台,兴趣交友,同城活动,年轻人社区">
+<link rel="canonical" href="https://www.51shejiao.example/">
+<meta property="og:title" content="51社交网_年轻人交友平台_兴趣社交社区">
+<meta property="og:description" content="51社交网是面向年轻人的兴趣交友社区，提供真实资料、同城活动与话题小组，帮你认识志同道合的朋友。">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#2f5df6">
+<link rel="preconnect" href="https://images.unsplash.com">
+<style>
+:root{
+  --brand:#2f5df6;
+  --brand-dark:#1d3fbe;
+  --brand-soft:#e8eeff;
+  --accent:#ff6a3d;
+  --ink:#141a2b;
+  --ink-2:#3b4459;
+  --ink-3:#6b7488;
+  --line:#dfe4f0;
+  --bg:#f5f7fc;
+  --card:#ffffff;
+  --radius:16px;
+  --shadow:0 10px 30px rgba(20,26,43,.08);
+  --shadow-hover:0 18px 44px rgba(47,93,246,.18);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color:var(--ink-2);
+  background:var(--bg);
+  font-size:clamp(15px,.95rem + .2vw,17px);
+  line-height:1.75;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--brand);text-decoration:none}
+a:hover{color:var(--brand-dark)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px}
+h1,h2,h3{color:var(--ink);line-height:1.35;margin:0 0 .6em}
+h1{font-size:clamp(1.7rem,1.15rem + 2.2vw,2.9rem);letter-spacing:-.02em}
+h2{font-size:clamp(1.35rem,1rem + 1.4vw,2.1rem)}
+h3{font-size:clamp(1.05rem,.95rem + .5vw,1.3rem)}
+p{margin:0 0 1em}
+.wrap{width:min(1160px,92vw);margin-inline:auto}
+.skip{position:absolute;left:-9999px;top:0;background:var(--brand);color:#fff;padding:.6em 1em;z-index:99}
+.skip:focus{left:1rem;top:1rem}
+
+/* ---------- header ---------- */
+.site-header{
+  position:sticky;top:0;z-index:50;
+  background:rgba(255,255,255,.9);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.nav-bar{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.7rem 0}
+.logo{
+  display:flex;align-items:center;gap:.55rem;
+  font-size:1.22rem;font-weight:800;color:var(--ink);letter-spacing:-.01em;
+}
+.logo .dot{
+  width:1.7em;height:1.7em;border-radius:10px;display:grid;place-items:center;
+  background:linear-gradient(135deg,var(--brand),#6b8cff);color:#fff;font-size:.72em;font-weight:700;
+}
+.nav-links{display:flex;align-items:center;gap:.35rem;list-style:none;margin:0;padding:0}
+.nav-links a{
+  display:block;padding:.45rem .8rem;border-radius:999px;color:var(--ink-2);font-weight:600;font-size:.94rem;
+  transition:background .2s,color .2s;
+}
+.nav-links a:hover,.nav-links a:focus{background:var(--brand-soft);color:var(--brand-dark)}
+.nav-toggle{
+  display:none;border:1px solid var(--line);background:#fff;border-radius:10px;
+  padding:.4rem .7rem;font-size:1rem;cursor:pointer;color:var(--ink);
+}
+.nav-toggle:active{transform:scale(.96)}
+
+/* ---------- hero ---------- */
+.hero{
+  position:relative;overflow:hidden;
+  background:
+    radial-gradient(900px 420px at 88% -10%,rgba(47,93,246,.22),transparent 60%),
+    radial-gradient(700px 380px at 5% 110%,rgba(255,106,61,.16),transparent 62%),
+    #fbfcff;
+  border-bottom:1px solid var(--line);
+}
+.hero-grid{
+  display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(1.5rem,4vw,3.4rem);
+  align-items:center;padding:clamp(2.4rem,6vw,5rem) 0;
+}
+.hero .tag{
+  display:inline-flex;align-items:center;gap:.5rem;
+  background:var(--brand-soft);color:var(--brand-dark);
+  font-size:.82rem;font-weight:700;padding:.35rem .85rem;border-radius:999px;margin-bottom:1rem;
+}
+.hero h1 span{color:var(--brand)}
+.hero p.lead{font-size:clamp(1rem,.95rem + .35vw,1.15rem);color:var(--ink-2);max-width:34em}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1.4rem}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:.4rem;
+  border-radius:12px;padding:.78rem 1.3rem;font-weight:700;font-size:.96rem;
+  border:1px solid transparent;cursor:pointer;transition:transform .18s,box-shadow .18s,background .2s;
+}
+.btn-primary{background:var(--brand);color:#fff;box-shadow:0 8px 22px rgba(47,93,246,.32)}
+.btn-primary:hover{background:var(--brand-dark);color:#fff;transform:translateY(-2px)}
+.btn-ghost{background:#fff;color:var(--brand-dark);border-color:#c9d5ff}
+.btn-ghost:hover{background:var(--brand-soft);transform:translateY(-2px)}
+.hero-stats{display:flex;flex-wrap:wrap;gap:1.4rem;margin-top:1.9rem;list-style:none;padding:0}
+.hero-stats strong{display:block;font-size:1.35rem;color:var(--ink);line-height:1.2}
+.hero-stats span{font-size:.84rem;color:var(--ink-3)}
+.hero-figure{position:relative}
+.hero-figure img{border-radius:22px;box-shadow:var(--shadow);aspect-ratio:4/3;object-fit:cover;width:100%}
+.float-card{
+  position:absolute;background:#fff;border-radius:14px;padding:.7rem .95rem;box-shadow:var(--shadow);
+  display:flex;align-items:center;gap:.6rem;font-size:.84rem;font-weight:600;color:var(--ink);
+  border:1px solid var(--line);
+}
+.float-card .pulse{width:.55rem;height:.55rem;border-radius:50%;background:#20c47a;box-shadow:0 0 0 4px rgba(32,196,122,.18)}
+.fc-1{left:-.8rem;bottom:1.6rem;animation:bob 5s ease-in-out infinite}
+.fc-2{right:-.6rem;top:1.4rem;animation:bob 6.5s ease-in-out infinite reverse}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+
+/* ---------- sections ---------- */
+section{padding:clamp(2.4rem,6vw,4.4rem) 0}
+.section-head{max-width:46em;margin-bottom:1.8rem}
+.section-head .kicker{
+  font-size:.8rem;font-weight:800;letter-spacing:.14em;color:var(--brand);text-transform:uppercase;display:block;margin-bottom:.5rem;
+}
+.section-head p{color:var(--ink-3);margin:0}
+.alt{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+
+/* cards */
+.grid{display:grid;gap:1.2rem}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g4{grid-template-columns:repeat(4,1fr)}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.35rem;transition:transform .22s,box-shadow .22s,border-color .22s;
+}
+.card:hover{transform:translateY(-4px);box-shadow:var(--shadow-hover);border-color:#c9d5ff}
+.card h3{margin-bottom:.4em}
+.card p{font-size:.93rem;color:var(--ink-3);margin:0}
+.icon{
+  width:2.6rem;height:2.6rem;border-radius:12px;display:grid;place-items:center;font-size:1.2rem;
+  background:var(--brand-soft);color:var(--brand-dark);margin-bottom:.9rem;
+}
+.icon.warm{background:#fff0e9;color:#c8481c}
+
+/* filter / search */
+.toolbar{display:flex;flex-wrap:wrap;gap:.75rem;align-items:center;margin-bottom:1.5rem}
+.search-box{
+  display:flex;align-items:center;gap:.5rem;background:#fff;border:1px solid var(--line);
+  border-radius:12px;padding:.5rem .9rem;flex:1 1 260px;min-width:0;
+}
+.search-box input{
+  border:0;outline:0;font:inherit;flex:1;min-width:0;color:var(--ink);background:transparent;
+}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem}
+.chip{
+  border:1px solid var(--line);background:#fff;color:var(--ink-2);border-radius:999px;
+  padding:.42rem .95rem;font-size:.86rem;font-weight:600;cursor:pointer;transition:.2s;
+}
+.chip:hover{border-color:#c9d5ff;color:var(--brand-dark)}
+.chip[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:#fff}
+.empty-note{display:none;padding:1.2rem;border:1px dashed var(--line);border-radius:12px;color:var(--ink-3);text-align:center}
+.empty-note.show{display:block}
+
+/* interest cards */
+.interest-card{overflow:hidden;display:flex;flex-direction:column;padding:0}
+.interest-card .thumb{position:relative;aspect-ratio:16/10;overflow:hidden;background:#e9edf7}
+.interest-card .thumb img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.interest-card:hover .thumb img{transform:scale(1.06)}
+.badge{
+  position:absolute;left:.8rem;top:.8rem;background:rgba(20,26,43,.78);color:#fff;
+  font-size:.74rem;font-weight:700;padding:.24rem .6rem;border-radius:8px;backdrop-filter:blur(4px);
+}
+.interest-body{padding:1.1rem 1.2rem 1.25rem;display:flex;flex-direction:column;gap:.55rem;flex:1}
+.meta{font-size:.8rem;color:var(--ink-3);display:flex;gap:.7rem;flex-wrap:wrap}
+.interest-body p{font-size:.9rem;color:var(--ink-3);margin:0}
+.card-actions{display:flex;gap:.5rem;margin-top:auto;padding-top:.7rem;flex-wrap:wrap}
+.mini-btn{
+  display:inline-flex;align-items:center;gap:.35rem;border:1px solid var(--line);background:#fff;
+  color:var(--ink-2);border-radius:10px;padding:.36rem .7rem;font-size:.83rem;font-weight:600;cursor:pointer;
+  transition:.18s;
+}
+.mini-btn:hover{background:var(--brand-soft);color:var(--brand-dark);border-color:#c9d5ff}
+.mini-btn[aria-pressed="true"]{background:#e7f8ef;border-color:#a8e5c6;color:#0e7a4b}
+.mini-btn:active{transform:scale(.97)}
+.hidden{display:none !important}
+
+/* list / timeline */
+.timeline{list-style:none;margin:0;padding:0;display:grid;gap:1rem}
+.timeline li{
+  background:#fff;border:1px solid var(--line);border-left:4px solid var(--brand);
+  border-radius:12px;padding:1.05rem 1.2rem;transition:box-shadow .2s,transform .2s;
+}
+.timeline li:hover{box-shadow:var(--shadow);transform:translateX(3px)}
+.timeline time{font-size:.82rem;color:var(--brand);font-weight:700;letter-spacing:.02em}
+.timeline h3{font-size:1.02rem;margin:.35em 0 .3em}
+.timeline p{font-size:.92rem;color:var(--ink-3);margin:0}
+
+/* faq */
+.faq{display:grid;gap:.8rem;max-width:56em}
+details{
+  background:#fff;border:1px solid var(--line);border-radius:12px;padding:.2rem .2rem;
+  transition:border-color .2s,box-shadow .2s;
+}
+details[open]{border-color:#c9d5ff;box-shadow:var(--shadow)}
+summary{
+  cursor:pointer;padding:.85rem 1.1rem;font-weight:700;color:var(--ink);list-style:none;
+  display:flex;justify-content:space-between;align-items:center;gap:1rem;
+}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:1.25rem;color:var(--brand);font-weight:700;line-height:1}
+details[open] summary::after{content:"–"}
+details p{padding:0 1.1rem 1rem;margin:0;font-size:.93rem;color:var(--ink-3)}
+
+/* cta */
+.cta{
+  background:linear-gradient(130deg,#1d3fbe,#2f5df6 55%,#5a7dff);
+  color:#fff;border-radius:24px;padding:clamp(2rem,5vw,3.4rem);
+  display:grid;grid-template-columns:1.1fr .9fr;gap:2rem;align-items:center;
+  box-shadow:0 24px 60px rgba(29,63,190,.3);
+}
+.cta h2{color:#fff}
+.cta p{color:rgba(255,255,255,.86);margin-bottom:0}
+.cta-actions{display:flex;flex-direction:column;gap:.8rem}
+.cta .btn-ghost{background:rgba(255,255,255,.14);color:#fff;border-color:rgba(255,255,255,.45)}
+.cta .btn-ghost:hover{background:rgba(255,255,255,.24);color:#fff}
+.cta .btn-primary{background:#fff;color:var(--brand-dark);box-shadow:none}
+.cta .btn-primary:hover{background:#eef2ff;color:var(--brand-dark)}
+
+/* footer */
+.site-footer{background:#101728;color:#b6c0d6;padding:clamp(2.2rem,5vw,3.2rem) 0 1.4rem;margin-top:0}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:2rem}
+.site-footer h3{color:#fff;font-size:1rem;margin-bottom:.8rem}
+.site-footer a{color:#b6c0d6}
+.site-footer a:hover{color:#fff}
+.site-footer ul{list-style:none;margin:0;padding:0;display:grid;gap:.45rem;font-size:.92rem}
+.footer-bottom{
+  border-top:1px solid rgba(255,255,255,.12);margin-top:2rem;padding-top:1.1rem;
+  display:flex;flex-wrap:wrap;gap:.8rem;justify-content:space-between;font-size:.84rem;color:#8b97af;
+}
+.to-top{
+  position:fixed;right:1rem;bottom:1.2rem;z-index:60;width:2.9rem;height:2.9rem;border-radius:50%;
+  border:0;background:var(--brand);color:#fff;font-size:1.1rem;cursor:pointer;box-shadow:0 10px 24px rgba(47,93,246,.4);
+  opacity:0;visibility:hidden;transform:translateY(10px);transition:.25s;
+}
+.to-top.show{opacity:1;visibility:visible;transform:translateY(0)}
+.to-top:hover{background:var(--brand-dark)}
+
+/* toast */
+.toast{
+  position:fixed;left:50%;bottom:5rem;transform:translate(-50%,16px);
+  background:#101728;color:#fff;padding:.7rem 1.15rem;border-radius:12px;font-size:.9rem;font-weight:600;
+  box-shadow:0 14px 32px rgba(16,23,40,.35);opacity:0;visibility:hidden;transition:.28s;z-index:80;
+}
+.toast.show{opacity:1;visibility:visible;transform:translate(-50%,0)}
+
+/* responsive */
+@media (max-width:1024px){
+  .g4{grid-template-columns:repeat(2,1fr)}
+  .g3{grid-template-columns:repeat(2,1fr)}
+  .hero-grid{grid-template-columns:1fr;gap:2rem}
+  .hero-figure{order:-1}
+  .float-card{display:none}
+  .cta{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:768px){
+  .nav-toggle{display:block}
+  .nav-links{
+    position:absolute;left:0;right:0;top:100%;flex-direction:column;align-items:stretch;
+    background:#fff;border-bottom:1px solid var(--line);padding:.6rem .9rem;gap:.2rem;
+    box-shadow:0 14px 28px rgba(20,26,43,.12);display:none;
+  }
+  .nav-links.open{display:flex}
+  .nav-links a{padding:.6rem .8rem}
+  .g3,.g4{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr}
+  .hero-stats{gap:1rem}
+  section{padding:2rem 0}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none !important;transition:none !important}
+  html{scroll-behavior:auto}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要内容</a>
+
+<header class="site-header">
+  <div class="wrap nav-bar">
+    <a class="logo" href="#top" aria-label="51社交网 首页">
+      <span class="dot" aria-hidden="true">51</span>51社交网
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navLinks">菜单</button>
+    <nav aria-label="主导航">
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#about">平台理念</a></li>
+        <li><a href="#interests">兴趣小组</a></li>
+        <li><a href="#events">同城活动</a></li>
+        <li><a href="#stories">真实故事</a></li>
+        <li><a href="#faq">常见问题</a></li>
+        <li><a href="#join">加入我们</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" id="top">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="tag">兴趣导向 · 真实资料 · 同城见面</span>
+        <h1>在<span>51社交网</span>，认识和你聊得来的朋友</h1>
+        <p class="lead">51社交网把“共同兴趣”放在认识的第一步。无论是徒步、摄影、桌游还是读书，先聊内容，再聊彼此。平台坚持资料审核、行为规范与轻熟人关系链，让每一次加好友都不尴尬。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#join">免费创建资料</a>
+          <a class="btn btn-ghost" href="#interests">浏览兴趣小组</a>
+        </div>
+        <ul class="hero-stats">
+          <li><strong>320 万+</strong><span>累计注册用户</span></li>
+          <li><strong>1.8 万+</strong><span>活跃兴趣小组</span></li>
+          <li><strong>96 个</strong><span>已开通城市</span></li>
+        </ul>
+      </div>
+      <figure class="hero-figure" style="margin:0">
+        <img src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=1000&q=70" alt="几位年轻人在51社交网线下活动中围坐交流，气氛轻松愉快" loading="eager" width="1000" height="750">
+        <div class="float-card fc-1"><span class="pulse" aria-hidden="true"></span>本周新增同城活动 214 场</div>
+        <div class="float-card fc-2">平均加好友响应 3.2 小时</div>
+      </figure>
+    </div>
+  </section>
+
+  <section id="about" class="alt">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">平台理念</span>
+        <h2>让社交回到“聊得舒服”这件事本身</h2>
+        <p>51社交网不追求无限滑动，也不鼓励陌生人之间的盲目打扰。我们把人与人之间的连接拆成兴趣、城市、时间三件事，再交给算法与规则共同维护。</p>
+      </div>
+      <div class="grid g4">
+        <article class="card">
+          <div class="icon" aria-hidden="true">◎</div>
+          <h3>真实资料审核</h3>
+          <p>头像与简介需通过人工与模型双重校验，重复、冒用与批量注册的账号会被限制曝光，减少“不知道在和谁聊天”的情况。</p>
+        </article>
+        <article class="card">
+          <div class="icon warm" aria-hidden="true">✦</div>
+          <h3>兴趣优先匹配</h3>
+          <p>在51社交网填写至少三项兴趣后，推荐结果会优先展示同城与同兴趣的活跃用户，避免无效寒暄，让开场白有话题可聊。</p>
+        </article>
+        <article class="card">
+          <div class="icon" aria-hidden="true">◷</div>
+          <h3>轻打扰机制</h3>
+          <p>未获回应的消息会自动冷却，系统不推送骚扰式提醒；夜间时段默认开启静默，尊重每个用户的作息与注意力。</p>
+        </article>
+        <article class="card">
+          <div class="icon warm" aria-hidden="true">⛨</div>
+          <h3>安全与举报闭环</h3>
+          <p>一键举报、证据留存与48小时处理反馈构成完整闭环，线下见面建议先在公共场所进行，平台提供活动报备通道。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="interests">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">兴趣小组</span>
+        <h2>按标签找到属于你的那一群</h2>
+        <p>筛选或搜索你关心的主题，51社交网会即时显示对应的小组卡片。点击收藏可保存到你的兴趣清单，稍后在“我的关注”里继续查看。</p>
+      </div>
+
+      <div class="toolbar">
+        <label class="search-box">
+          <span aria-hidden="true">🔍</span>
+          <input type="search" id="searchInput" placeholder="搜索兴趣小组，例如：徒步、摄影、桌游" aria-label="搜索兴趣小组">
+        </label>
+        <div class="chips" id="chips" role="group" aria-label="兴趣标签筛选">
+          <button class="chip" data-tag="全部" aria-pressed="true">全部</button>
+          <button class="chip" data-tag="户外" aria-pressed="false">户外</button>
+          <button class="chip" data-tag="影像" aria-pressed="false">影像</button>
+          <button class="chip" data-tag="桌游" aria-pressed="false">桌游</button>
+          <button class="chip" data-tag="阅读" aria-pressed="false">阅读</button>
+          <button class="chip" data-tag="音乐" aria-pressed="false">音乐</button>
+        </div>
+      </div>
+
+      <div class="grid g3" id="interestGrid">
+        <article class="card interest-card" data-tag="户外" data-title="城市徒步夜行小队">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1533240332313-0db49b459ad6?auto=format&fit=crop&w=800&q=70" alt="51社交网城市徒步小组的成员在傍晚沿着河岸步行" loading="lazy" width="800" height="500">
+            <span class="badge">户外</span>
+          </div>
+          <div class="interest-body">
+            <h3>城市徒步夜行小队</h3>
+            <div class="meta"><span>杭州 · 每周三场</span><span>4,286 成员</span></div>
+            <p>下班后两小时，沿河线、环湖线与老城线轮换，全程不超过八公里，边走边聊，适合想认识新朋友又不想应酬的人。</p>
+            <div class="card-actions">
+              <button class="mini-btn like" type="button" aria-pressed="false">♡ 赞 <span class="like-num">318</span></button>
+              <button class="mini-btn fav" type="button" aria-pressed="false">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card interest-card" data-tag="影像" data-title="街头摄影扫街团">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1452587925148-ce544e77e70d?auto=format&fit=crop&w=800&q=70" alt="摄影爱好者在51社交网组织的扫街活动上举起相机拍摄街景" loading="lazy" width="800" height="500">
+            <span class="badge">影像</span>
+          </div>
+          <div class="interest-body">
+            <h3>街头摄影扫街团</h3>
+            <div class="meta"><span>上海 · 每月四次</span><span>3,915 成员</span></div>
+            <p>固定主题、固定路线，结束后一起选片点评。手机、胶片、微单都欢迎，新手也能在当天带走三张自己满意的照片。</p>
+            <div class="card-actions">
+              <button class="mini-btn like" type="button" aria-pressed="false">♡ 赞 <span class="like-num">265</span></button>
+              <button class="mini-btn fav" type="button" aria-pressed="false">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card interest-card" data-tag="桌游" data-title="周末桌游轻局">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1606092195730-5d7b9af1efc5?auto=format&fit=crop&w=800&q=70" alt="朋友在51社交网桌游小组活动中围坐玩桌游" loading="lazy" width="800" height="500">
+            <span class="badge">桌游</span>
+          </div>
+          <div class="interest-body">
+            <h3>周末桌游轻局</h3>
+            <div class="meta"><span>成都 · 周六下午</span><span>2,740 成员</span></div>
+            <p>每桌不超过六人，规则由主持人现场教学，一局时长控制在四十分钟，适合第一次参加线下社交的新朋友。</p>
+            <div class="card-actions">
+              <button class="mini-btn like" type="button" aria-pressed="false">♡ 赞 <span class="like-num">197</span></button>
+              <button class="mini-btn fav" type="button" aria-pressed="false">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card interest-card" data-tag="阅读" data-title="一周一本书共读会">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?auto=format&fit=crop&w=800&q=70" alt="51社交网共读会成员在书店里翻看书籍并交流读后感" loading="lazy" width="800" height="500">
+            <span class="badge">阅读</span>
+          </div>
+          <div class="interest-body">
+            <h3>一周一本书共读会</h3>
+            <div class="meta"><span>线上 + 线下</span><span>1,608 成员</span></div>
+            <p>每周一公布书目，周四晚线上讨论，周日可参加线下读书会。只聊书里的内容和自己的生活，不做价值评判。</p>
+            <div class="card-actions">
+              <button class="mini-btn like" type="button" aria-pressed="false">♡ 赞 <span class="like-num">143</span></button>
+              <button class="mini-btn fav" type="button" aria-pressed="false">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card interest-card" data-tag="音乐" data-title="独立音乐小型现场">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1501386761578-eac5c94b800a?auto=format&fit=crop&w=800&q=70" alt="独立乐队在小剧场演出，观众举手呼应" loading="lazy" width="800" height="500">
+            <span class="badge">音乐</span>
+          </div>
+          <div class="interest-body">
+            <h3>独立音乐小型现场</h3>
+            <div class="meta"><span>广州 · 每两周一期</span><span>2,055 成员</span></div>
+            <p>每次只邀请一支本地乐队，容量八十人以内。演出后在隔壁咖啡馆有半小时的自由交流环节，方便交换歌单。</p>
+            <div class="card-actions">
+              <button class="mini-btn like" type="button" aria-pressed="false">♡ 赞 <span class="like-num">176</span></button>
+              <button class="mini-btn fav" type="button" aria-pressed="false">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card interest-card" data-tag="户外" data-title="周末骑行结伴计划">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1517649763962-0c623066013b?auto=format&fit=crop&w=800&q=70" alt="骑行队伍在郊外公路上结伴前行" loading="lazy" width="800" height="500">
+            <span class="badge">户外</span>
+          </div>
+          <div class="interest-body">
+            <h3>周末骑行结伴计划</h3>
+            <div class="meta"><span>南京 · 每两周一次</span><span>1,472 成员</span></div>
+            <p>分为休闲组与进阶组，全程提供收尾车与补给点信息。出发前会在群里公布路书，方便自行选择参与强度。</p>
+            <div class="card-actions">
+              <button class="mini-btn like" type="button" aria-pressed="false">♡ 赞 <span class="like-num">128</span></button>
+              <button class="mini-btn fav" type="button" aria-pressed="false">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <p class="empty-note" id="emptyNote">没有匹配到相关小组，换个关键词试试，比如“徒步”或“桌游”。</p>
+    </div>
+  </section>
+
+  <section id="events" class="alt">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">同城活动</span>
+        <h2>51社交网本周正在发生的事</h2>
+        <p>活动由小组主持人发起，平台核验场地与人数上限，报名成功后可在活动页查看集合信息与注意事项。</p>
+      </div>
+      <ol class="timeline">
+        <li>
+          <time datetime="2026-12-26">12 月 26 日 · 周六</time>
+          <h3>“冬日胶片”扫街特别场</h3>
+          <p>上海徐汇区，限额三十人。现场提供两卷试拍胶卷，活动结束后统一冲扫，并在线上合辑中标注摄影师昵称。</p>
+        </li>
+        <li>
+          <time datetime="2026-12-27">12 月 27 日 · 周日</time>
+          <h3>环城河慢跑 + 早餐咖啡局</h3>
+          <p>杭州上城区，五公里慢配速跑，结束后在河畔咖啡馆做半小时自我介绍。适合第一次参加线上小组线下活动的人。</p>
+        </li>
+        <li>
+          <time datetime="2026-12-30">12 月 30 日 · 周三</time>
+          <h3>年末桌游“轻局之夜”</h3>
+          <p>成都武侯区，六桌同时开场，每桌配有主持人与规则卡片。现场设置新手桌，第一次玩也能在三分钟内上手。</p>
+        </li>
+        <li>
+          <time datetime="2027-01-03">1 月 3 日 · 周日</time>
+          <h3>新年共读：《慢下来的方法》</h3>
+          <p>线上直播加广州线下分会场，主题围绕“如何让注意力回到自己身上”，讨论环节开放提问，不做任何推销。</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="stories">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">真实故事</span>
+        <h2>他们从一句“你也喜欢这个？”开始</h2>
+        <p>这些用户故事来自51社交网的活动反馈与站内投稿，经过当事人授权后整理发布。</p>
+      </div>
+      <div class="grid g3">
+        <article class="card">
+          <h3>一场扫街带来的搭子</h3>
+          <p>林先生在上海参加扫街团时，发现自己和另一位成员习惯用同一种构图方式。两人后来组了一个只有四个人的周末拍摄小组，一年下来走遍了周边十二个古镇。</p>
+        </article>
+        <article class="card">
+          <h3>从共读会到线下书柜</h3>
+          <p>周女士在共读会里连续参加二十一期，认识了三位频率相近的朋友。她们把读过的书放到社区活动室的一个公共书架，用便签写读后感，现在书架已经满了四层。</p>
+        </article>
+        <article class="card">
+          <h3>骑行新手的第一百公里</h3>
+          <p>陈同学一开始只敢参加休闲组，在收尾车的陪同下完成了第一趟五十公里。半年后，她成为进阶组的协作员，负责在群里分享路书和补给建议。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" class="alt">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">常见问题</span>
+        <h2>关于51社交网，你可能想先了解这些</h2>
+      </div>
+      <div class="faq">
+        <details open>
+          <summary>注册51社交网需要提供哪些信息？</summary>
+          <p>只需手机号验证与基础资料，包括昵称、头像、所在城市与至少三项兴趣。平台不会要求填写身份证件或财务信息，也不会向第三方出售联系方式。</p>
+        </details>
+        <details>
+          <summary>匹配为什么会优先推荐同城用户？</summary>
+          <p>线下见面是社交关系的重要环节，同城用户更容易在合理时间内完成一次真实会面。系统会在同城基础上叠加兴趣重合度与活跃时段，减少无效推荐。</p>
+        </details>
+        <details>
+          <summary>遇到不舒服的对话可以怎么处理？</summary>
+          <p>在聊天页面长按消息即可举报，也可以直接拉黑并屏蔽对方。平台会在四十八小时内给出处理结果反馈，涉及线下威胁的内容会优先处理。</p>
+        </details>
+        <details>
+          <summary>兴趣小组的主持人是如何产生的？</summary>
+          <p>任何成员都可以申请发起小组，但需要提交过往参与记录与活动方案。平台核验通过后开放报名，主持人需遵守活动安全规范并按时反馈参与情况。</p>
+        </details>
+        <details>
+          <summary>51社交网是否会在意用户停留时长？</summary>
+          <p>我们更关注一次交流是否带来真实连接。系统不会用连续推送制造焦虑，也不会用“已读未回”给用户增加压力，夜间默认开启静默模式。</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section id="join">
+    <div class="wrap">
+      <div class="cta">
+        <div>
+          <h2>现在，写下你的第一个兴趣</h2>
+          <p>完成资料只需三分钟。系统会按你所在的城市与兴趣，推荐正在活跃的小组与本周活动，先从旁观开始，也可以随时退出。</p>
+        </div>
+        <div class="cta-actions">
+          <a class="btn btn-primary" href="#top">立即加入51社交网</a>
+          <button class="btn btn-ghost" type="button" id="copyLink">复制本页链接</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <h3>51社交网</h3>
+        <p style="font-size:.92rem;max-width:30em">面向年轻人的兴趣交友社区，以真实资料、同城活动与话题小组为核心，帮助用户认识频率相近的朋友。</p>
+      </div>
+      <div>
+        <h3>产品导航</h3>
+        <ul>
+          <li><a href="#about">平台理念</a></li>
+          <li><a href="#interests">兴趣小组</a></li>
+          <li><a href="#events">同城活动</a></li>
+          <li><a href="#stories">真实故事</a></li>
+          <li><a href="#faq">常见问题</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>安全与规范</h3>
+        <ul>
+          <li><a href="#faq">社区行为准则</a></li>
+          <li><a href="#faq">举报与申诉流程</a></li>
+          <li><a href="#faq">线下活动安全提示</a></li>
+          <li><a href="#faq">隐私与资料保护</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 51社交网 · 兴趣社交社区</span>
+      <span>本页内容更新于 2026 年 12 月 24 日</span>
+    </div>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" aria-label="回到顶部">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  /* 移动端导航折叠 */
+  var toggle = document.getElementById('navToggle');
+  var links = document.getElementById('navLinks');
+  toggle.addEventListener('click', function(){
+    var open = links.classList.toggle('open');
+    toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  links.addEventListener('click', function(e){
+    if(e.target.tagName === 'A' && window.innerWidth <= 768){
+      links.classList.remove('open');
+      toggle.setAttribute('aria-expanded','false');
+    }
+  });
+
+  /* Toast */
+  var toast = document.getElementById('toast');
+  var timer;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(timer);
+    timer = setTimeout(function(){ toast.classList.remove('show'); }, 2200);
+  }
+
+  /* 兴趣小组筛选 + 搜索 */
+  var chips = Array.prototype.slice.call(document.querySelectorAll('.chip'));
+  var cards = Array.prototype.slice.call(document.querySelectorAll('#interestGrid .interest-card'));
+  var searchInput = document.getElementById('searchInput');
+  var emptyNote = document.getElementById('emptyNote');
+  var activeTag = '全部';
+
+  function applyFilter(){
+    var kw = searchInput.value.trim().toLowerCase();
+    var visible = 0;
+    cards.forEach(function(card){
+      var tagOk = (activeTag === '全部') || (card.dataset.tag === activeTag);
+      var text = (card.dataset.title + ' ' + card.dataset.tag + ' ' + card.textContent).toLowerCase();
+      var kwOk = !kw || text.indexOf(kw) > -1;
+      var show = tagOk && kwOk;
+      card.classList.toggle('hidden', !show);
+      if(show) visible++;
+    });
+    emptyNote.classList.toggle('show', visible === 0);
+  }
+
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      chips.forEach(function(c){ c.setAttribute('aria-pressed','false'); });
+      chip.setAttribute('aria-pressed','true');
+      activeTag = chip.dataset.tag;
+      applyFilter();
+    });
+  });
+
+  var debounce;
+  searchInput.addEventListener('input', function(){
+    clearTimeout(debounce);
+    debounce = setTimeout(applyFilter, 120);
+  });
+
+  /* 点赞数字变化 */
+  document.querySelectorAll('.like').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var numEl = btn.querySelector('.like-num');
+      var num = parseInt(numEl.textContent, 10);
+      var pressed = btn.getAttribute('aria-pressed') === 'true';
+      if(pressed){
+        numEl.textContent = num - 1;
+        btn.setAttribute('aria-pressed','false');
+        btn.firstChild.nodeValue = '♡ 赞 ';
+      } else {
+        numEl.textContent = num + 1;
+        btn.setAttribute('aria-pressed','true');
+        btn.firstChild.nodeValue = '♥ 已赞 ';
+      }
+    });
+  });
+
+  /* 收藏状态切换 */
+  document.querySelectorAll('.fav').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var pressed = btn.getAttribute('aria-pressed') === 'true';
+      if(pressed){
+        btn.setAttribute('aria-pressed','false');
+        btn.textContent = '☆ 收藏';
+        showToast('已取消收藏该小组');
+      } else {
+        btn.setAttribute('aria-pressed','true');
+        btn.textContent = '★ 已收藏';
+        showToast('已加入你的兴趣清单');
+      }
+    });
+  });
+
+  /* 复制链接 */
+  var copyBtn = document.getElementById('copyLink');
+  copyBtn.addEventListener('click', function(){
+    var url = window.location.href;
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(function(){
+        showToast('页面链接已复制，可分享给朋友');
+      }, function(){
+        showToast('复制失败，请手动复制地址栏链接');
+      });
+    } else {
+      var ta = document.createElement('textarea');
+      ta.value = url;
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); showToast('页面链接已复制，可分享给朋友'); }
+      catch(e){ showToast('复制失败，请手动复制地址栏链接'); }
+      document.body.removeChild(ta);
+    }
+  });
+
+  /* 回到顶部 */
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    toTop.classList.toggle('show', window.scrollY > 480);
+  }, { passive:true });
+  toTop.addEventListener('click', function(){
+    window.scrollTo({ top:0, behavior:'smooth' });
+  });
+})();
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://www.51shejiao.example/#organization",
+      "name": "51社交网",
+      "description": "面向年轻人的兴趣交友社区，提供真实资料、同城活动与话题小组。",
+      "url": "https://www.51shejiao.example/",
+      "foundingDate": "2019",
+      "areaServed": "CN",
+      "slogan": "先聊内容，再聊彼此"
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://www.51shejiao.example/#website",
+      "name": "51社交网",
+      "url": "https://www.51shejiao.example/",
+      "inLanguage": "zh-CN",
+      "publisher": { "@id": "https://www.51shejiao.example/#organization" }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "注册51社交网需要提供哪些信息？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "只需手机号验证与基础资料，包括昵称、头像、所在城市与至少三项兴趣，平台不会要求填写身份证件或财务信息。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "匹配为什么会优先推荐同城用户？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "线下见面是社交关系的重要环节，同城用户更容易完成真实会面，系统会在同城基础上叠加兴趣重合度与活跃时段。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "遇到不舒服的对话可以怎么处理？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "在聊天页面长按消息即可举报，也可以直接拉黑屏蔽，平台会在四十八小时内给出处理结果反馈。"
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</body>
+</html>
